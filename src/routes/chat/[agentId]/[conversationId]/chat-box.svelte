@@ -461,15 +461,22 @@
 	});
 
 	/*
-	 * Index rail: one tick per user message, in order. The preview pairs what the
+	 * Index rail: one tick per round, in order. The preview pairs what the
 	 * user asked with the start of the reply it got, which is what makes a tick
 	 * recognisable — the question alone is often the same few words.
+	 *
+	 * A message id names a round, not a dialog: a round can hold several user
+	 * dialogs (a function can add one on the user's behalf), and they all share
+	 * the id. The tick takes the first of them, which keeps the keyed each unique.
 	 */
 	let messageIndex = $derived.by(() => {
 		/** @type {{ id: string, ordinal: number, text: string, reply: string }[]} */
 		const entries = [];
+		const seen = new Set();
 		dialogs.forEach((msg, idx) => {
 			if (BOT_SENDERS.includes(msg?.sender?.role || '') || !msg?.message_id) return;
+			if (seen.has(msg.message_id)) return;
+			seen.add(msg.message_id);
 
 			const reply = dialogs.slice(idx + 1).find(x => BOT_SENDERS.includes(x?.sender?.role || ''));
 			entries.push({
