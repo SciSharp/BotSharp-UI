@@ -57,7 +57,7 @@
 		providers: [],
 		models: [],
         template: '',
-		timeRange: TimeRange.Today,
+		timeRange: TimeRange.Last12Hours,
 		startDate: '',
 		endDate: '',
 		states: []
