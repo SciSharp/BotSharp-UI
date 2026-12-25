@@ -276,6 +276,7 @@ const timeRange = {
     Last1Hour: "Last 1 hour",
     Last3Hours: "Last 3 hours",
     Last12Hours: "Last 12 hours",
+    Last24Hours: "Last 24 hours",
     Today: "Today",
     Yesterday: "Yesterday",
     Last3Days: "Last 3 days",

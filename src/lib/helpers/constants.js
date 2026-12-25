@@ -58,6 +58,7 @@ export const TIME_RANGE_OPTIONS = [
     { label: TimeRange.Last1Hour, value: TimeRange.Last1Hour, qty: 1, unit: 'hours' },
     { label: TimeRange.Last3Hours, value: TimeRange.Last3Hours, qty: 3, unit: 'hours' },
     { label: TimeRange.Last12Hours, value: TimeRange.Last12Hours, qty: 12, unit: 'hours' },
+    { label: TimeRange.Last24Hours, value: TimeRange.Last24Hours, qty: 24, unit: 'hours' },
     { label: TimeRange.Today, value: TimeRange.Today, qty: 1, unit: 'days' },
     { label: TimeRange.Yesterday, value: TimeRange.Yesterday, qty: 1, unit: 'days' },
     { label: TimeRange.Last3Days, value: TimeRange.Last3Days, qty: 3, unit: 'days' },
