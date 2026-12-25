@@ -385,7 +385,6 @@ export function convertTimeRange(timeRange, startDate, endDate) {
         case TimeRange.Last1Hour:
         case TimeRange.Last3Hours:
         case TimeRange.Last12Hours:
-        case TimeRange.Last24Hours:
         case TimeRange.Last3Days:
         case TimeRange.Last7Days:
         case TimeRange.Last30Days:

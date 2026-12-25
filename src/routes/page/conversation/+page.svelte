@@ -83,7 +83,7 @@
 		channel: null,
 		status: null,
 		taskId: null,
-		timeRange: TimeRange.Last24Hours,
+		timeRange: TimeRange.Last12Hours,
 		startDate: '',
 		endDate: '',
 		states: [],
