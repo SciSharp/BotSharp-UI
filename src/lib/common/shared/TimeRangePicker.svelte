@@ -264,14 +264,6 @@
 		}
 	}
 
-	function clearSelection() {
-		timeRange = '';
-		startDate = '';
-		endDate = '';
-		showDatePicker = false;
-		onchange?.({ timeRange, startDate, endDate });
-	}
-
 	/** @param {any} range */
 	function handleRecentOptionClick(range) {
 		if (range.timeRange) {
@@ -324,9 +316,9 @@
 
 	/** @param {string} optionValue */
 	function handleRelativeOptionClick(/** @type {string} */ optionValue) {
-		// If clicking the same option, unselect it
+		// A time range is required, so clicking the selected option only closes the dropdown
 		if (timeRange === optionValue) {
-			clearSelection();
+			showDatePicker = false;
 		} else {
 			timeRange = optionValue;
 
@@ -458,19 +450,6 @@
 			{#if datePickerTab === TAB_RELATIVE}
 				<div class="trp-tab-content">
 					<ul class="trp-option-list">
-						<li class="trp-option-clear">
-							<button
-								class="trp-clear-btn"
-								type="button"
-								onclick={(e) => {
-									e.preventDefault();
-									e.stopPropagation();
-									clearSelection();
-								}}
-							>
-								{`Clear selection`}
-							</button>
-						</li>
 						{#each presetTimeRangeOptions as option}
 							<li class="trp-option-item">
 								<button
@@ -888,12 +867,6 @@
 		max-height: 300px;
 	}
 
-	.trp-option-clear {
-		display: flex;
-		justify-content: center;
-		padding: 0.25rem;
-	}
-
 	.trp-option-item {
 		display: flex;
 		align-items: center;
@@ -961,26 +934,6 @@
 	}
 	.trp-option-remove:hover {
 		background-color: color-mix(in srgb, var(--color-danger) 15%, transparent);
-		color: var(--color-danger);
-	}
-
-	.trp-clear-btn {
-		width: 100%;
-		padding: 0.4rem 0.5rem;
-		margin: 0;
-		border: 0;
-		border-radius: 0.375rem;
-		background: transparent;
-		color: var(--color-muted);
-		font-size: 0.8125rem;
-		line-height: 1.4;
-		text-align: center;
-		font-style: italic;
-		cursor: pointer;
-		transition: background-color 0.12s ease, color 0.12s ease;
-	}
-	.trp-clear-btn:hover {
-		background-color: rgb(243 244 246);
 		color: var(--color-danger);
 	}
 
